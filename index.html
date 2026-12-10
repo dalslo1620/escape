@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>방탈출 구역 구상도</title>
+<meta name="claude:search" content="방탈출 공간 구상용 편집형 평면도입니다. 복도에 가림막을 추가하고 끌어서 옮기거나 각도를 돌릴 수 있고, 길이는 복도 폭에 맞게 자동으로 조절됩니다. 계단 시작과 셔터 시작 두 루트가 선으로 표시되며, 102호 포함 체크박스에 따라 루트가 102호를 들릅니다.">
+<style>
+:root{
+  --bg:#0b1116; --card:#131c23; --text:#e8eef2; --muted:#93a2ae; --line:#2c3a45;
+  --use:#2a7f94; --usetext:#fff; --off:#27323b; --offtext:#7f8e9a; --offx:#53616c;
+  --tbd:#3b3112; --tbdline:#e0a62b; --hall:#1d2a33; --wall:#e8eef2; --sel:#e0a62b;
+  --r1:#ff7a52; --r2:#6aa3ff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10171d; --card:#18222a; --text:#e8eef2; --muted:#93a2ae; --line:#2c3a45;
+    --use:#2a7f94; --off:#27323b; --offtext:#7f8e9a; --offx:#53616c;
+    --tbd:#3b3112; --tbdline:#e0a62b; --hall:#1d2a33; --wall:#e8eef2; --sel:#e0a62b;
+    --r1:#ff7a52; --r2:#6aa3ff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10171d; --card:#18222a; --text:#e8eef2; --muted:#93a2ae; --line:#2c3a45;
+  --use:#2a7f94; --off:#27323b; --offtext:#7f8e9a; --offx:#53616c;
+  --tbd:#3b3112; --tbdline:#e0a62b; --hall:#1d2a33; --wall:#e8eef2; --sel:#e0a62b;
+  --r1:#ff7a52; --r2:#6aa3ff; color-scheme:dark;
+}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR","Apple SD Gothic Neo",-apple-system,sans-serif;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:.95rem}
+.row label{display:inline-flex;align-items:center;gap:6px}
+.ln{display:inline-block;width:26px;height:0;border-top:4px dashed var(--c)}
+button{font:inherit;font-size:.9rem;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:border-color .15s,transform .1s,opacity .15s}
+button:hover:not(:disabled){border-color:var(--muted)}
+button:active:not(:disabled){transform:scale(.97)}
+button.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+button.danger{color:#ff8a80;border-color:#5a2f2f}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;font-weight:600;color:var(--muted);transition:background .15s,color .15s,border-color .15s}
+.chip:hover span{border-color:var(--muted)}
+.chip input:checked+span{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip input:focus-visible+span{outline:3px solid var(--sel);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+input[type=range]{width:160px}
+.hint{color:var(--muted);font-size:.85rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+svg{display:block;min-width:760px;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+svg text{font-family:inherit;text-anchor:middle;dominant-baseline:central;font-size:20px}
+.use rect{fill:var(--use)} .use text{fill:var(--usetext)}
+.off rect{fill:var(--off)} .off text{fill:var(--offtext)}
+.tbd rect{fill:var(--tbd);stroke:var(--tbdline);stroke-width:3;stroke-dasharray:8 5} .tbd text{fill:var(--text)}
+.void rect{fill:var(--hall);stroke:var(--line);stroke-width:2}
+.s1 rect{stroke:var(--r1);stroke-width:6} .s2 rect{stroke:var(--r2);stroke-width:6}
+.hall{fill:var(--hall);stroke:var(--line);stroke-width:2}
+.x{stroke:var(--offx);stroke-width:4}
+.wall{stroke:var(--wall);stroke-width:16}
+.sel .wall{stroke:var(--sel)}
+.hit{stroke:transparent;stroke-width:38;cursor:ew-resize;touch-action:none}
+.route{pointer-events:none}
+.route path{fill:none;stroke:var(--c);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:12 9;animation:flow 1.2s linear infinite}
+.route circle.st{fill:var(--c)} .route circle.en{fill:none;stroke:var(--c);stroke-width:5}
+@keyframes flow{to{stroke-dashoffset:-21}}
+@media (prefers-reduced-motion: reduce){.route path{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>방탈출 구역 구상도</h1>
+  <p class="sub">ㅋ</p>
+
+  <section class="panel">
+    <div class="row">
+      <label class="chip"><input type="checkbox" id="c102"><span>102호 포함</span></label>
+      <label class="chip"><input type="checkbox" id="r1"><span><i class="dot" style="--c:var(--r1)"></i>1번 루트 · 계단 시작</span></label>
+      <label class="chip"><input type="checkbox" id="r2"><span><i class="dot" style="--c:var(--r2)"></i>2번 루트 · 셔터 시작</span></label>
+    </div>
+    <div class="row">
+      <button id="add" type="button" class="primary">+ 가림막 추가</button>
+      <label>각도 <input type="range" id="ang" min="-65" max="65" step="1" value="0" disabled> <output id="angv">-</output></label>
+      <button id="del" type="button" class="danger" disabled>삭제</button>
+      <button id="reset" type="button">처음으로</button>
+    </div>
+    
+  </section>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--use)"></i>사용 구역</span>
+    <span><i class="sw" style="background:var(--off)"></i>루트에 없는 곳 (X)</span>
+    <span><i class="sw" style="background:var(--hall)"></i>빈 공간 (빔 구역)</span>
+    <span><i class="sw" style="background:var(--wall)"></i>가림막</span>
+  </div>
+  <div class="scroll"><svg id="map" viewBox="0 0 1362 610" role="img" aria-label="방탈출 구역 평면도"></svg></div>
+</main>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg", svg=document.getElementById("map");
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  function room(x,y,w,h,lines,cls){
+    var g=el("g",{"class":cls});
+    el("rect",{x:x,y:y,width:w,height:h,rx:4},g);
+    var lh=24,y0=y+h/2-(lines.length-1)*lh/2;
+    lines.forEach(function(t,i){var tx=el("text",{x:x+w/2,y:y0+i*lh},g);tx.textContent=t});
+    return g;
+  }
+  // map
+  el("rect",{x:222,y:203,width:960,height:167,"class":"hall"});
+  room(222,34,55,168,["화","장","실"],"off");
+  room(277,34,270,168,["101호"],"use");
+  var r102=room(549,34,96,168,[],"tbd");
+  room(647,34,105,168,["103"],"off");
+  room(752,34,162,168,["104"],"off");
+  room(914,34,268,168,["105"],"use");
+  room(60,203,162,167,["계단"],"use s1");
+  room(1183,201,162,167,["계단"],"use");
+  room(58,371,162,203,["셔터"],"use s2");
+  room(222,371,87,203,[],"void");
+  room(311,371,236,203,["헬기 및","왕복엔진"],"off");
+  room(549,371,161,203,["J47 / J79","open"],"off");
+  room(712,371,70,203,["J79","Non","open"],"use");
+  room(784,371,73,203,["J85"],"use");
+  room(858,371,162,203,["노란색","비행기"],"off");
+  room(1021,371,161,203,["실습/용접"],"off");
+  [[222,34,55,168],[647,34,105,168],[752,34,162,168],[549,371,161,203],[311,371,236,203],[858,371,162,203],[1021,371,161,203]].forEach(function(r){
+    el("line",{x1:r[0]+8,y1:r[1]+8,x2:r[0]+r[2]-8,y2:r[1]+r[3]-8,"class":"x"});
+    el("line",{x1:r[0]+r[2]-8,y1:r[1]+8,x2:r[0]+8,y2:r[1]+r[3]-8,"class":"x"});
+  });
+
+  var x102=el("g",{});
+  el("line",{x1:557,y1:42,x2:637,y2:194,"class":"x"},x102);
+  el("line",{x1:637,y1:42,x2:557,y2:194,"class":"x"},x102);
+  // dividers
+  var HALL_T=203,HALL_B=370,CY=(HALL_T+HALL_B)/2,HALF_H=(HALL_B-HALL_T)/2,X0=225,X1=1180;
+  var layer=el("g",{}), routeLayer=el("g",{});
+  var divs=[], sel=-1, drag=null;
+  function defaults(){return [{cx:416,a:0},{cx:714,a:36},{cx:951,a:-33}]}
+  function geom(d){
+    var r=d.a*Math.PI/180, half=HALF_H/Math.cos(r), dx=Math.sin(r)*half;
+    return {dx:dx,x1:d.cx-dx,x2:d.cx+dx};
+  }
+  function clamp(d){var dx=Math.abs(geom(d).dx);d.cx=Math.max(X0+dx,Math.min(X1-dx,d.cx))}
+  var ang=document.getElementById("ang"), angv=document.getElementById("angv"),
+      del=document.getElementById("del");
+  function renderDivs(){
+    layer.innerHTML="";
+    divs.forEach(function(d,i){
+      clamp(d);
+      var g=geom(d), grp=el("g",{"class":i===sel?"sel":""},layer);
+      var a={x1:g.x1,y1:HALL_T,x2:g.x2,y2:HALL_B};
+      el("line",a,grp).setAttribute("class","wall");
+      var h=el("line",a,grp); h.setAttribute("class","hit");
+      h.addEventListener("pointerdown",function(e){
+        sel=i; drag={i:i,off:toSvg(e).x-d.cx};
+        svg.setPointerCapture(e.pointerId); e.preventDefault(); renderDivs();
+      });
+    });
+    var has=sel>=0;
+    ang.disabled=!has; del.disabled=!has;
+    if(has){ang.value=divs[sel].a; angv.textContent=divs[sel].a+"°"}
+    else{angv.textContent="-"}
+  }
+  function toSvg(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+  svg.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    divs[drag.i].cx=toSvg(e).x-drag.off; renderDivs();
+  });
+  function end(){drag=null}
+  svg.addEventListener("pointerup",end); svg.addEventListener("pointercancel",end);
+  svg.addEventListener("pointerdown",function(e){
+    if(e.target.classList&&e.target.classList.contains("hit"))return;
+    sel=-1; renderDivs();
+  });
+  ang.addEventListener("input",function(){
+    if(sel<0)return; divs[sel].a=parseInt(ang.value,10); renderDivs();
+  });
+  document.getElementById("add").addEventListener("click",function(){
+    divs.push({cx:600,a:0}); sel=divs.length-1; renderDivs();
+  });
+  del.addEventListener("click",function(){
+    if(sel<0)return; divs.splice(sel,1); sel=-1; renderDivs();
+  });
+
+  // routes
+  function smooth(p){
+    var d="M"+p[0][0]+" "+p[0][1];
+    for(var i=0;i<p.length-1;i++){
+      var p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
+      d+=" C"+(p1[0]+(p2[0]-p0[0])/6)+" "+(p1[1]+(p2[1]-p0[1])/6)+","+
+        (p2[0]-(p3[0]-p1[0])/6)+" "+(p2[1]-(p3[1]-p1[1])/6)+","+p2[0]+" "+p2[1];
+    }
+    return d;
+  }
+  var c102=document.getElementById("c102"), rc1=document.getElementById("r1"), rc2=document.getElementById("r2");
+  var PRE1=[[141,286],[240,286],[310,250],[330,203],[335,130],[470,118]];
+  var PRE2=[[139,472],[265,472],[265,330],[290,270],[330,203],[335,130],[470,118]];
+  var VIA=[[500,170],[525,235],[570,240],[585,180],[597,115],[612,180],[625,235],[665,300],[715,350],[735,385],[747,470]];
+  var DIRECT=[[500,203],[540,300],[700,345],[735,385],[747,470]];
+  var POST=[[790,470],[820,455],[822,390],[835,340],[860,290],[930,250],[962,203],[1030,125],[1110,165],[1120,230],[1125,286],[1190,286],[1263,286]];
+  function drawRoute(pre,color,show,shift){
+    if(!show)return;
+    var pts=pre.concat(c102.checked?VIA:DIRECT,POST);
+    var g=el("g",{"class":"route",style:"--c:var("+color+")",transform:"translate("+shift+","+shift+")"},routeLayer);
+    el("path",{d:smooth(pts)},g);
+    el("circle",{cx:pts[0][0],cy:pts[0][1],r:9,"class":"st"},g);
+    var l=pts[pts.length-1]; el("circle",{cx:l[0],cy:l[1],r:9,"class":"en"},g);
+  }
+  function renderRoutes(){
+    routeLayer.innerHTML="";
+    drawRoute(PRE1,"--r1",rc1.checked,0);
+    drawRoute(PRE2,"--r2",rc2.checked,8);
+    r102.setAttribute("class",c102.checked?"use":"off");
+    x102.style.display=c102.checked?"none":"";
+    r102.querySelectorAll("text").forEach(function(t){t.remove()});
+    var lines=["102"], y0=118;
+    lines.forEach(function(t,i){var tx=el("text",{x:597,y:y0+i*24},r102);tx.textContent=t;if(i===1)tx.setAttribute("style","font-size:15px")});
+  }
+  [c102,rc1,rc2].forEach(function(c){c.addEventListener("change",renderRoutes)});
+  document.getElementById("reset").addEventListener("click",function(){
+    divs=defaults(); sel=-1; c102.checked=false; rc1.checked=false; rc2.checked=false; renderDivs(); renderRoutes();
+  });
+  divs=defaults(); renderDivs(); renderRoutes();
+})();
+</script>
+</body>
+</html>
